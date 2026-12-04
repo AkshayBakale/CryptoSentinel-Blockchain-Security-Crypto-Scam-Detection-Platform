@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - CryptoSentinel{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-4">
+    
+    <!-- Top Greeting & Action Buttons -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+        <div>
+            <h2 class="text-main fw-bold m-0">Security Dashboard</h2>
+            <div class="text-muted small">Live threat monitoring, on-chain analytics, and unified trust scoring</div>
+        </div>
+        <div class="d-flex gap-2">
+            <a href="{{ url_for('wallet_analyzer') }}" class="btn btn-cyber-primary btn-sm">
+                <i class="fa-solid fa-magnifying-glass me-1"></i> Scan Wallet
+            </a>
+            <a href="{{ url_for('reports') }}" class="btn btn-cyber-outline btn-sm">
+                <i class="fa-solid fa-file-pdf me-1"></i> View Reports
+            </a>
+        </div>
+    </div>
+
+    <!-- Real Database KPI Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-xl-3">
+            <div class="metric-kpi-card">
+                <div class="metric-icon-box metric-green">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <div>
+                    <div class="metric-value">{{ stats.total_wallets }}</div>
+                    <div class="metric-label">Wallets Checked</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="metric-kpi-card">
+                <div class="metric-icon-box metric-danger">
+                    <i class="fa-solid fa-shield-virus"></i>
+                </div>
+                <div>
+                    <div class="metric-value">{{ stats.total_threats }}</div>
+                    <div class="metric-label">Threats In Database</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="metric-kpi-card">
+                <div class="metric-icon-box metric-blue">
+                    <i class="fa-solid fa-file-code"></i>
+                </div>
+                <div>
+                    <div class="metric-value">{{ stats.total_contracts }}</div>
+                    <div class="metric-label">Contracts Audited</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-xl-3">
+            <div class="metric-kpi-card">
+                <div class="metric-icon-box metric-purple">
+                    <i class="fa-solid fa-receipt"></i>
+                </div>
+                <div>
+                    <div class="metric-value">{{ stats.total_transactions }}</div>
+                    <div class="metric-label">Transactions Verified</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Trust Score & Chart Row -->
+    <div class="row g-4 mb-4">
+        <!-- Unified Trust Score Gauge -->
+        <div class="col-lg-4">
+            <div class="card-cyber p-4 h-100 d-flex flex-column align-items-center text-center justify-content-between">
+                <div class="w-100 d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="text-main m-0"><i class="fa-solid fa-shield-heart text-success me-2"></i> Crypto Trust Score</h5>
+                    <span class="badge-cyber {{ trust_eval.badge_class }}">{{ trust_eval.risk_level }}</span>
+                </div>
+
+                <div class="position-relative my-3" style="width: 220px; height: 140px;">
+                    <canvas id="trustScoreChart"></canvas>
+                    <div class="position-absolute start-50 translate-middle-x" style="bottom: 5px;">
+                        <div class="display-6 fw-bold text-main">{{ trust_eval.overall_score }}</div>
+                        <div class="text-muted" style="font-size: 0.75rem; font-weight: 600;">OUT OF 100</div>
+                    </div>
+                </div>
+
+                <p class="text-muted small px-2 mb-3">
+                    {{ trust_eval.summary }}
+                </p>
+
+                <div class="w-100 pt-3 border-top border-secondary border-opacity-25 small text-start">
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">On-Chain Wallet Integrity:</span>
+                        <span class="text-main fw-bold">{{ trust_eval.breakdown.wallet_score }}/100</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="text-muted">Smart Contract Security:</span>
+                        <span class="text-main fw-bold">{{ trust_eval.breakdown.contract_score }}/100</span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted">AI Scam Message Detection:</span>
+                        <span class="text-main fw-bold">{{ trust_eval.breakdown.ai_score }}/100</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Threat Detection Trend Chart -->
+        <div class="col-lg-8">
+            <div class="card-cyber p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="text-main m-0"><i class="fa-solid fa-chart-line text-primary me-2"></i> Threat Detection Velocity (Last 7 Days)</h5>
+                    <span class="badge-cyber badge-safe">Live Feed</span>
+                </div>
+                <div style="height: 280px;">
+                    <canvas id="threatTrendChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Threat Surface Radar & Activity Log -->
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card-cyber p-4 h-100">
+                <h5 class="text-main mb-3"><i class="fa-solid fa-radar text-success me-2"></i> Security Threat Categories</h5>
+                <div style="height: 260px;">
+                    <canvas id="threatRadarChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card-cyber p-4 h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="text-main m-0"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i> Recent Platform Activity</h5>
+                    <a href="{{ url_for('threat_intelligence') }}" class="small text-primary text-decoration-none fw-semibold">View Threat DB</a>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table-cyber">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Action</th>
+                                <th>Details</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for log in recent_logs %}
+                            <tr>
+                                <td class="text-muted small font-mono">{{ log.timestamp.strftime('%H:%M:%S') if log.timestamp else '12:00:00' }}</td>
+                                <td class="fw-semibold text-main">{{ log.action }}</td>
+                                <td class="font-mono text-truncate text-muted" style="max-width: 220px;">{{ log.details }}</td>
+                                <td><span class="badge-cyber badge-safe">Logged</span></td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-4">No recent security events logged.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    window._dashboardTrustScore = {{ trust_eval.overall_score }};
+    initDashboardCharts({
+        trustScore: {{ trust_eval.overall_score }}
+    });
+});
+</script>
+{% endblock %}

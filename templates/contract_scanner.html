@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+
+{% block title %}Smart Contract Scanner - CryptoSentinel{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-4">
+    
+    <div class="mb-4">
+        <span class="badge-cyber badge-safe mb-2">SMART CONTRACT AUDITOR</span>
+        <h2 class="text-main fw-bold m-0">Smart Contract Honeypot & Risk Scanner</h2>
+        <div class="text-muted small">Analyze smart contracts to detect honeypots (inability to sell), hidden owner minting, pause controls, and dangerous proxy contracts.</div>
+    </div>
+
+    <!-- Scanner Input Card -->
+    <div class="card-cyber p-4 mb-4">
+        <form method="POST" action="{{ url_for('contract_scanner') }}" id="contract-scan-form">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-7">
+                    <label class="form-cyber-label"><i class="fa-solid fa-file-code text-primary"></i> Smart Contract Address</label>
+                    <input type="text" name="address" id="contract-input" class="form-control form-cyber-control font-mono" 
+                           placeholder="0x... EVM contract address" value="{{ result.address if result else '' }}" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-cyber-label"><i class="fa-solid fa-network-wired text-success"></i> Blockchain</label>
+                    <select name="network" class="form-select form-cyber-control">
+                        <option value="Ethereum" {% if result and result.network == 'Ethereum' %}selected{% endif %}>Ethereum (ERC-20)</option>
+                        <option value="BSC" {% if result and result.network == 'BSC' %}selected{% endif %}>BNB Smart Chain (BEP-20)</option>
+                        <option value="Polygon" {% if result and result.network == 'Polygon' %}selected{% endif %}>Polygon (PoS)</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-cyber-primary w-100 py-2">
+                        <i class="fa-solid fa-shield-halved me-1"></i> Scan Contract
+                    </button>
+                </div>
+            </div>
+
+            <!-- Demo Pills -->
+            <div class="mt-3 pt-2 d-flex flex-wrap align-items-center gap-2 small">
+                <span class="text-muted fw-semibold">Try sample contracts:</span>
+                <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 font-mono" 
+                        onclick="setContractTarget('0xsquidgame_honeypot_contract_scam')">
+                    🚨 SquidGame Honeypot (Trap)
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-success py-0 px-2 font-mono" 
+                        onclick="setContractTarget('0xdac17f958d2ee523a2206206994597c13d831ec7')">
+                    🛡️ Tether USDT (Verified)
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 font-mono" 
+                        onclick="setContractTarget('0x1f9840a85d5af5bf1d1762f925bdaddc4201f984')">
+                    🦄 Uniswap UNI (Safe)
+                </button>
+            </div>
+        </form>
+
+        <!-- Loading Bar -->
+        <div id="contract-loading" class="mt-4 pt-3 border-top border-secondary border-opacity-25" style="display: none;">
+            <div class="d-flex justify-content-between small text-muted mb-2">
+                <span id="contract-loading-text"><i class="fa-solid fa-spinner fa-spin me-2 text-primary"></i> Decompiling contract code and checking honeypot functions...</span>
+                <span>Audit in progress</span>
+            </div>
+            <div class="progress bg-dark" style="height: 6px;">
+                <div id="contract-loading-bar" class="progress-bar bg-primary progress-bar-striped progress-bar-animated" style="width: 25%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Display -->
+    {% if result %}
+    <div id="contract-result" class="row g-4">
+        <!-- Main Contract Audit Findings -->
+        <div class="col-lg-8">
+            <div class="card-cyber p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                    <div>
+                        <h4 class="text-main m-0 font-mono">{{ result.name }}</h4>
+                        <div class="small text-muted font-mono text-truncate" style="max-width: 450px;">{{ result.address }}</div>
+                    </div>
+                    <div>
+                        {% if result.is_honeypot %}
+                        <span class="badge-cyber badge-critical fs-6"><i class="fa-solid fa-triangle-exclamation"></i> HONEYPOT TRAP DETECTED</span>
+                        {% elif result.risk_level in ['High Risk', 'High'] %}
+                        <span class="badge-cyber badge-high fs-6">HIGH RISK PRIVILEGES</span>
+                        {% else %}
+                        <span class="badge-cyber badge-safe fs-6"><i class="fa-solid fa-check"></i> CONTRACT SAFE</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Privilege Checks Matrix -->
+                <div class="row g-2 py-3 border-top border-bottom border-secondary border-opacity-25 my-3">
+                    <div class="col-6 col-md-4">
+                        <div class="p-2 rounded bg-input border border-secondary border-opacity-25">
+                            <div class="small text-muted">Sell Tax (Honeypot)</div>
+                            <div class="fw-bold fs-6 {% if result.is_honeypot or result.sell_tax > 20 %}text-danger{% else %}text-success{% endif %}">
+                                {{ result.sell_tax }}% {% if result.is_honeypot %}(Cannot Sell!){% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-2 rounded bg-input border border-secondary border-opacity-25">
+                            <div class="small text-muted">Owner Minting</div>
+                            <div class="fw-bold fs-6 {% if result.has_mint %}text-warning{% else %}text-success{% endif %}">
+                                {{ 'Enabled (Risk)' if result.has_mint else 'Disabled (Safe)' }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-2 rounded bg-input border border-secondary border-opacity-25">
+                            <div class="small text-muted">Pause Function</div>
+                            <div class="fw-bold fs-6 {% if result.has_pause %}text-warning{% else %}text-success{% endif %}">
+                                {{ 'Can Freeze Transfers' if result.has_pause else 'None (Safe)' }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-2 rounded bg-input border border-secondary border-opacity-25">
+                            <div class="small text-muted">Blacklist Capability</div>
+                            <div class="fw-bold fs-6 {% if result.has_blacklist %}text-warning{% else %}text-success{% endif %}">
+                                {{ 'Can Blacklist Users' if result.has_blacklist else 'No Blacklist' }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-2 rounded bg-input border border-secondary border-opacity-25">
+                            <div class="small text-muted">Proxy Contract</div>
+                            <div class="fw-bold fs-6 {% if result.is_proxy %}text-warning{% else %}text-success{% endif %}">
+                                {{ 'Upgradeable Proxy' if result.is_proxy else 'Immutable Code' }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4">
+                        <div class="p-2 rounded bg-input border border-secondary border-opacity-25">
+                            <div class="small text-muted">Source Code</div>
+                            <div class="fw-bold fs-6 {% if result.is_verified %}text-success{% else %}text-danger{% endif %}">
+                                {{ 'Verified' if result.is_verified else 'Unverified' }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Findings -->
+                <div class="mt-4">
+                    <h6 class="text-main mb-3"><i class="fa-solid fa-bug text-primary me-2"></i> Security Observations</h6>
+                    <div class="list-group list-group-flush bg-transparent">
+                        {% for finding in result.findings %}
+                        <div class="list-group-item bg-transparent border-secondary border-opacity-25 px-0 py-2">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-semibold text-main">{{ finding.title }}</span>
+                                <span class="badge-cyber {% if finding.severity == 'CRITICAL' %}badge-critical{% elif finding.severity == 'HIGH' %}badge-high{% elif finding.severity == 'MEDIUM' %}badge-medium{% else %}badge-safe{% endif %}">
+                                    {{ finding.severity }}
+                                </span>
+                            </div>
+                            <div class="small text-muted">{{ finding.description }}</div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Decompiled Code Snippet -->
+                <div class="mt-4">
+                    <h6 class="text-main mb-2"><i class="fa-solid fa-code text-success me-2"></i> Decompiled Function Preview</h6>
+                    <pre class="p-3 rounded border border-secondary border-opacity-50 text-success font-mono small mb-0" style="background-color: var(--bg-input); max-height: 180px; overflow-y: auto;">{{ result.bytecode_preview }}</pre>
+                </div>
+            </div>
+        </div>
+
+        <!-- Risk Score & Recommendations -->
+        <div class="col-lg-4">
+            <div class="card-cyber p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <h5 class="text-main mb-3"><i class="fa-solid fa-shield-virus text-danger me-2"></i> Contract Threat Score</h5>
+                    <div class="text-center py-3">
+                        <div class="display-4 fw-bold {% if result.risk_score > 75 %}text-danger{% elif result.risk_score > 35 %}text-warning{% else %}text-success{% endif %}">
+                            {{ result.risk_score }}<span class="fs-4 text-muted">/100</span>
+                        </div>
+                        <div class="badge-cyber {% if result.risk_score > 75 %}badge-critical{% elif result.risk_score > 35 %}badge-medium{% else %}badge-safe{% endif %} mt-2">
+                            {{ result.risk_level }}
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <h6 class="text-main small fw-bold mb-2">Recommendations:</h6>
+                        <ul class="text-muted small ps-3">
+                            {% for rec in result.recommendations %}
+                            <li class="mb-1">{{ rec }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
+                    <form method="POST" action="{{ url_for('export_pdf_report') }}">
+                        <input type="hidden" name="module_type" value="Smart Contract Scanner">
+                        <input type="hidden" name="target" value="{{ result.address }}">
+                        <input type="hidden" name="risk_score" value="{{ result.risk_score }}">
+                        <input type="hidden" name="risk_level" value="{{ result.risk_level }}">
+                        <input type="hidden" name="summary" value="Smart Contract {{ result.name }}. Honeypot: {{ 'YES' if result.is_honeypot else 'NO' }}. Mint capability: {{ 'YES' if result.has_mint else 'NO' }}.">
+                        <button type="submit" class="btn btn-cyber-primary w-100">
+                            <i class="fa-solid fa-file-arrow-down me-2"></i> Download Contract Audit PDF
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+function setContractTarget(addr) {
+    document.getElementById('contract-input').value = addr;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    triggerScanWithSteps('contract-scan-form', 'contract-loading', 'contract-result', [
+        "Fetching smart contract code from blockchain...",
+        "Decompiling bytecodes and analyzing function calls...",
+        "Simulating buy and sell trades to check for honeypots...",
+        "Inspecting owner privileges (mint, pause, blacklist, proxy)...",
+        "Generating security summary..."
+    ]);
+});
+</script>
+{% endblock %}

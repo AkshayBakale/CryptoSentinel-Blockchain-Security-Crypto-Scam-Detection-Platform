@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+
+{% block title %}CryptoSentinel – AI-Powered Crypto Cyber Security Intelligence Platform{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-4">
+
+    <!-- =========================================================
+         HERO SECTION
+         ========================================================= -->
+    <div class="row align-items-center gy-5 py-5">
+        <div class="col-lg-7">
+            <div class="badge-cyber badge-safe mb-3">
+                <i class="fa-solid fa-shield-halved me-1"></i> BLOCKCHAIN CYBERSECURITY PLATFORM
+            </div>
+            <h1 class="fw-bold mb-3" style="font-size: 2.8rem; line-height: 1.18;">
+                Protect Your Crypto with
+                <span class="gradient-text">AI-Powered Security</span>
+            </h1>
+            <p class="mb-4 text-muted" style="font-size: 1.08rem; line-height: 1.8;">
+                CryptoSentinel analyzes wallets, smart contracts, tokens, phishing websites, and suspicious
+                messages using blockchain forensics and machine learning — so you can verify before you transact.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mb-5">
+                <a href="{{ url_for('register') if not current_user.is_authenticated else url_for('dashboard') }}"
+                   class="btn btn-cyber-primary btn-lg">
+                    <i class="fa-solid fa-gauge-high me-2"></i>
+                    {% if current_user.is_authenticated %}Open Dashboard{% else %}Start for Free{% endif %}
+                </a>
+                <a href="{{ url_for('about') }}" class="btn btn-cyber-outline btn-lg">
+                    <i class="fa-solid fa-book-open me-2"></i> How It Works
+                </a>
+            </div>
+
+            <!-- Quick tool pills -->
+            <div class="row g-2">
+                <div class="col-6 col-sm-3">
+                    <div class="card-cyber p-3 text-center feature-card">
+                        <i class="fa-solid fa-wallet text-success fs-4 mb-1"></i>
+                        <div class="fw-bold text-main small">Wallet Audit</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Blacklist & Risk Check</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                    <div class="card-cyber p-3 text-center feature-card">
+                        <i class="fa-solid fa-file-code text-primary fs-4 mb-1"></i>
+                        <div class="fw-bold text-main small">Contract Scan</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Honeypot & Mint Trap</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                    <div class="card-cyber p-3 text-center feature-card">
+                        <i class="fa-solid fa-bolt-lightning text-warning fs-4 mb-1"></i>
+                        <div class="fw-bold text-main small">Flash USDT</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Fake Tether Detector</div>
+                    </div>
+                </div>
+                <div class="col-6 col-sm-3">
+                    <div class="card-cyber p-3 text-center feature-card">
+                        <i class="fa-solid fa-robot text-info fs-4 mb-1"></i>
+                        <div class="fw-bold text-main small">AI NLP Chat</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Scam Classifier</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Threat Showcase Card -->
+        <div class="col-lg-5">
+            <div class="card-cyber hero-glow-border p-4">
+                <div class="d-flex align-items-center justify-content-between mb-3 pb-2" style="border-bottom: 1px solid var(--border-color);">
+                    <h5 class="m-0 text-main">
+                        <i class="fa-solid fa-triangle-exclamation me-2 text-warning"></i>
+                        Real Threat Examples
+                    </h5>
+                    <span class="badge-cyber badge-safe">Verified</span>
+                </div>
+
+                <p class="text-muted small mb-3">
+                    CryptoSentinel detects threats like these across blockchain networks:
+                </p>
+
+                <div>
+                    <div class="py-3" style="border-bottom: 1px solid var(--border-color);">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-bold text-danger"><i class="fa-solid fa-skull me-1"></i> Wallet Drainer</span>
+                            <span class="badge-cyber badge-critical">Critical</span>
+                        </div>
+                        <div class="font-mono small text-accent mb-1">0xda9df8235430dd3d169fb65c27e90ff8f294d135</div>
+                        <div class="text-muted small">Phishing drainer targeting unlimited token approvals to siphon funds.</div>
+                    </div>
+
+                    <div class="py-3" style="border-bottom: 1px solid var(--border-color);">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-bold text-warning"><i class="fa-solid fa-lock me-1"></i> Honeypot Contract</span>
+                            <span class="badge-cyber badge-high">High Risk</span>
+                        </div>
+                        <div class="font-mono small text-accent mb-1">0x4e2b...SquidGame_HoneypotV2</div>
+                        <div class="text-muted small">Hidden 99% sell tax. Buyers cannot withdraw — classic rug mechanism.</div>
+                    </div>
+
+                    <div class="py-3">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="fw-bold text-info"><i class="fa-solid fa-globe me-1"></i> Phishing Clone</span>
+                            <span class="badge-cyber badge-critical">Phishing</span>
+                        </div>
+                        <div class="font-mono small text-accent mb-1">claim-usdt-reward.net</div>
+                        <div class="text-muted small">Fake Tether website impersonation — harvests seed phrases and private keys.</div>
+                    </div>
+                </div>
+
+                <a href="{{ url_for('threat_intelligence') if current_user.is_authenticated else url_for('login') }}"
+                   class="btn btn-cyber-outline w-100 btn-sm mt-3">
+                    <i class="fa-solid fa-database me-1"></i> Browse Threat Database
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         CORE MODULES GRID
+         ========================================================= -->
+    <hr class="section-divider">
+    <div class="text-center mb-4">
+        <h2 class="text-main fw-bold">9 Security Modules in One Platform</h2>
+        <p class="text-muted">Each tool targets a specific type of crypto fraud — all from one dashboard.</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="card-cyber feature-card p-4 h-100 d-flex flex-column">
+                <div class="metric-icon-box metric-green mb-3"><i class="fa-solid fa-wallet"></i></div>
+                <h5 class="text-main">Wallet Security Analyzer</h5>
+                <p class="text-muted small flex-grow-1">Check any crypto wallet for transaction history, age, balance, and whether it appears in hacker or sanction blacklists across Ethereum, BSC, TRON, and Polygon.</p>
+                <a href="{{ url_for('wallet_analyzer') if current_user.is_authenticated else url_for('login') }}" class="btn btn-sm btn-cyber-outline w-100 mt-3">Analyze Wallet →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-cyber feature-card p-4 h-100 d-flex flex-column">
+                <div class="metric-icon-box metric-blue mb-3"><i class="fa-solid fa-file-code"></i></div>
+                <h5 class="text-main">Smart Contract Scanner</h5>
+                <p class="text-muted small flex-grow-1">Decompiles contract bytecode to detect honeypots, owner mint functions, pause switches, and other rug pull mechanisms. Know before you invest.</p>
+                <a href="{{ url_for('contract_scanner') if current_user.is_authenticated else url_for('login') }}" class="btn btn-sm btn-cyber-outline w-100 mt-3">Scan Contract →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-cyber feature-card p-4 h-100 d-flex flex-column">
+                <div class="metric-icon-box metric-purple mb-3"><i class="fa-solid fa-coins"></i></div>
+                <h5 class="text-main">Token Risk Analyzer</h5>
+                <p class="text-muted small flex-grow-1">Checks DEX liquidity lock, whale holder concentration, and whether a token is a copycat impersonating USDT, PEPE, or SHIB with a different contract address.</p>
+                <a href="{{ url_for('token_analyzer') if current_user.is_authenticated else url_for('login') }}" class="btn btn-sm btn-cyber-outline w-100 mt-3">Analyze Token →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-cyber feature-card p-4 h-100 d-flex flex-column">
+                <div class="metric-icon-box metric-green mb-3"><i class="fa-solid fa-bolt-lightning"></i></div>
+                <h5 class="text-main">Flash USDT Detector</h5>
+                <p class="text-muted small flex-grow-1">Detects zero-gas mempool exploits and counterfeit TRC-20 Tether contracts used in P2P escrow fraud. Upload a receipt screenshot to check for forgery.</p>
+                <a href="{{ url_for('flash_usdt') if current_user.is_authenticated else url_for('login') }}" class="btn btn-sm btn-cyber-outline w-100 mt-3">Detect Flash USDT →</a>
+            </div>
+        </div>
+
+
+
+        <div class="col-md-4">
+            <div class="card-cyber feature-card p-4 h-100 d-flex flex-column">
+                <div class="metric-icon-box metric-purple mb-3"><i class="fa-solid fa-globe"></i></div>
+                <h5 class="text-main">Website OSINT Scanner</h5>
+                <p class="text-muted small flex-grow-1">Checks URLs for SSL validity, domain age, and typosquatting (e.g. metarnask.io vs metamask.io) using Levenshtein distance matching against 15+ major crypto brands.</p>
+                <a href="{{ url_for('website_scanner') if current_user.is_authenticated else url_for('login') }}" class="btn btn-sm btn-cyber-outline w-100 mt-3">Scan Website →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-cyber feature-card p-4 h-100 d-flex flex-column">
+                <div class="metric-icon-box metric-cyan mb-3"><i class="fa-solid fa-qrcode"></i></div>
+                <h5 class="text-main">QR Code Scanner</h5>
+                <p class="text-muted small flex-grow-1">Decodes QR code payloads (upload image or paste text) and audits the underlying wallet address or URL for threats, suspicious payment requests, and redirect chains.</p>
+                <a href="{{ url_for('qr_scanner') if current_user.is_authenticated else url_for('login') }}" class="btn btn-sm btn-cyber-outline w-100 mt-3">Decode QR Code →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-cyber feature-card p-4 h-100 d-flex flex-column">
+                <div class="metric-icon-box metric-blue mb-3"><i class="fa-solid fa-robot"></i></div>
+                <h5 class="text-main">AI Scam Chat Detector</h5>
+                <p class="text-muted small flex-grow-1">Paste any suspicious message from Telegram, Discord, or WhatsApp. Our ML model identifies seed phrase scams, fake crypto support, Ponzi pitches, and giveaway fraud.</p>
+                <a href="{{ url_for('ai_scam_detector') if current_user.is_authenticated else url_for('login') }}" class="btn btn-sm btn-cyber-outline w-100 mt-3">Classify Message →</a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-cyber feature-card p-4 h-100 d-flex flex-column">
+                <div class="metric-icon-box metric-danger mb-3"><i class="fa-solid fa-receipt"></i></div>
+                <h5 class="text-main">Transaction Verifier</h5>
+                <p class="text-muted small flex-grow-1">Verifies any transaction hash to confirm it is real, on-chain, and finalized. Essential for P2P trades — catches Flash USDT and mempool-pending fake receipts.</p>
+                <a href="{{ url_for('transaction_verify') if current_user.is_authenticated else url_for('login') }}" class="btn btn-sm btn-cyber-outline w-100 mt-3">Verify Transaction →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         ABOUT / HOW IT WORKS SUMMARY
+         ========================================================= -->
+    <hr class="section-divider">
+
+    <div class="row g-4 mb-5 align-items-center">
+        <div class="col-lg-6">
+            <span class="badge-cyber badge-low mb-3"><i class="fa-solid fa-circle-info me-1"></i> ABOUT THE PLATFORM</span>
+            <h2 class="text-main fw-bold mb-3">What is CryptoSentinel and how does it protect you?</h2>
+            <p class="text-muted mb-3" style="line-height: 1.8;">
+                <strong class="text-main">CryptoSentinel</strong> is an open-source, privacy-first crypto security platform
+                that runs entirely on your own server. It does <strong class="text-main">not store your private keys</strong>,
+                does not require wallet connection, and performs all analysis using only public blockchain data.
+            </p>
+            <p class="text-muted mb-4" style="line-height: 1.8;">
+                Built for crypto traders, P2P marketplace users, investors, and Web3 developers who want to verify
+                the safety of a wallet, token, contract, or website before making a financial decision.
+                Every result is logged locally and can be exported as a professional PDF audit report.
+            </p>
+            <div class="row g-3">
+                <div class="col-6">
+                    <div class="d-flex align-items-center gap-2 text-muted small">
+                        <i class="fa-solid fa-circle-check text-success"></i> No wallet connection required
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="d-flex align-items-center gap-2 text-muted small">
+                        <i class="fa-solid fa-circle-check text-success"></i> Real blockchain data only
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="d-flex align-items-center gap-2 text-muted small">
+                        <i class="fa-solid fa-circle-check text-success"></i> No fake statistics
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="d-flex align-items-center gap-2 text-muted small">
+                        <i class="fa-solid fa-circle-check text-success"></i> Light & Dark Mode
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="d-flex align-items-center gap-2 text-muted small">
+                        <i class="fa-solid fa-circle-check text-success"></i> PDF export for compliance
+                    </div>
+                </div>
+                <div class="col-6">
+                    <div class="d-flex align-items-center gap-2 text-muted small">
+                        <i class="fa-solid fa-circle-check text-success"></i> Multi-chain support
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="card-cyber p-4">
+                <h5 class="text-main mb-4"><i class="fa-solid fa-diagram-project text-accent me-2"></i> 4-Step Analysis Flow</h5>
+                <div class="d-flex flex-column gap-3">
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="step-pill flex-shrink-0">1</span>
+                        <div>
+                            <div class="fw-semibold text-main">Submit Your Input</div>
+                            <div class="text-muted small">Enter a wallet address, contract, transaction hash, URL, QR payload, or chat message into the relevant tool.</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="step-pill flex-shrink-0">2</span>
+                        <div>
+                            <div class="fw-semibold text-main">Multi-Vector Analysis</div>
+                            <div class="text-muted small">Blockchain data, NLP classification, OSINT lookups, and heuristic pattern matching all run in parallel.</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="step-pill flex-shrink-0">3</span>
+                        <div>
+                            <div class="fw-semibold text-main">Risk Score & Report</div>
+                            <div class="text-muted small">You receive a trust score (0–100), specific risk findings, severity badges, and clear recommendations.</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="step-pill flex-shrink-0">4</span>
+                        <div>
+                            <div class="fw-semibold text-main">Download PDF Audit</div>
+                            <div class="text-muted small">Export a professional PDF audit report for any scan — useful for dispute resolution or compliance documentation.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center py-5" style="background: linear-gradient(135deg, rgba(71,255,38,0.05), rgba(0,240,255,0.05)); border-radius: 16px; border: 1px solid var(--border-color);">
+        <h2 class="text-main fw-bold mb-2">Ready to scan your first address?</h2>
+        <p class="text-muted mb-4">Create a free account and start protecting your crypto assets in under 60 seconds.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+            <a href="{{ url_for('register') if not current_user.is_authenticated else url_for('dashboard') }}" class="btn btn-cyber-primary btn-lg">
+                <i class="fa-solid fa-shield-halved me-2"></i>
+                {% if current_user.is_authenticated %}Go to Dashboard{% else %}Create Free Account{% endif %}
+            </a>
+            <a href="{{ url_for('features') }}" class="btn btn-cyber-outline btn-lg">
+                <i class="fa-solid fa-list-check me-2"></i> See All Features
+            </a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

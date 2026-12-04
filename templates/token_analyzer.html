@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+
+{% block title %}Token Risk Analyzer - CryptoSentinel{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-4">
+    
+    <div class="mb-4">
+        <span class="badge-cyber badge-safe mb-2">TOKEN SAFETY TOOL</span>
+        <h2 class="text-main fw-bold m-0">Token Risk & Whale Distribution Analyzer</h2>
+        <div class="text-muted small">Analyze DEX liquidity, locked tokens, whale holdings concentration, and detect counterfeit tokens.</div>
+    </div>
+
+    <!-- Form Input Card -->
+    <div class="card-cyber p-4 mb-4">
+        <form method="POST" action="{{ url_for('token_analyzer') }}" id="token-scan-form">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-7">
+                    <label class="form-cyber-label"><i class="fa-solid fa-coins text-primary"></i> Token Contract Address</label>
+                    <input type="text" name="address" id="token-input" class="form-control form-cyber-control font-mono" 
+                           placeholder="0x... Token Contract" value="{{ result.address if result else '' }}" required>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-cyber-label"><i class="fa-solid fa-tag text-success"></i> Expected Symbol</label>
+                    <input type="text" name="symbol" id="symbol-input" class="form-control form-cyber-control text-uppercase" 
+                           placeholder="USDT / PEPE / UNI" value="{{ result.symbol if result else 'USDT' }}">
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-cyber-primary w-100 py-2">
+                        <i class="fa-solid fa-chart-pie me-1"></i> Analyze Token
+                    </button>
+                </div>
+            </div>
+
+            <!-- Demo Pills -->
+            <div class="mt-3 pt-2 d-flex flex-wrap align-items-center gap-2 small">
+                <span class="text-muted fw-semibold">Try sample tokens:</span>
+                <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2 font-mono" 
+                        onclick="setTokenTarget('0xfake_usdt_scam_token_bsc', 'USDT')">
+                    🚨 Fake USDT Token (Scam)
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-success py-0 px-2 font-mono" 
+                        onclick="setTokenTarget('0xdac17f958d2ee523a2206206994597c13d831ec7', 'USDT')">
+                    🛡️ Official Tether USDT
+                </button>
+                <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 font-mono" 
+                        onclick="setTokenTarget('0x1f9840a85d5af5bf1d1762f925bdaddc4201f984', 'UNI')">
+                    🦄 Uniswap (UNI)
+                </button>
+            </div>
+        </form>
+
+        <div id="token-loading" class="mt-4 pt-3 border-top border-secondary border-opacity-25" style="display: none;">
+            <div class="d-flex justify-content-between small text-muted mb-2">
+                <span id="token-loading-text"><i class="fa-solid fa-spinner fa-spin me-2 text-primary"></i> Checking DEX liquidity pools and whale holder distribution...</span>
+                <span>Audit in progress</span>
+            </div>
+            <div class="progress bg-dark" style="height: 6px;">
+                <div id="token-loading-bar" class="progress-bar bg-primary progress-bar-striped progress-bar-animated" style="width: 25%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Display -->
+    {% if result %}
+    <div id="token-result" class="row g-4">
+        <!-- Main Token Metrics -->
+        <div class="col-lg-7">
+            <div class="card-cyber p-4">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+                    <div>
+                        <h4 class="text-main m-0">{{ result.name }} ({{ result.symbol }})</h4>
+                        <div class="small text-muted font-mono text-truncate" style="max-width: 400px;">{{ result.address }}</div>
+                    </div>
+                    <div>
+                        {% if result.is_fake %}
+                        <span class="badge-cyber badge-critical fs-6"><i class="fa-solid fa-triangle-exclamation"></i> FAKE TOKEN WARNING</span>
+                        {% elif result.risk_level in ['High Risk', 'Critical Risk'] %}
+                        <span class="badge-cyber badge-high fs-6">HIGH CONCENTRATION RISK</span>
+                        {% else %}
+                        <span class="badge-cyber badge-safe fs-6"><i class="fa-solid fa-check"></i> VERIFIED ASSET</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="row g-3 py-3 border-top border-bottom border-secondary border-opacity-25 my-3">
+                    <div class="col-6 col-md-3">
+                        <div class="text-muted small">DEX Liquidity</div>
+                        <div class="fw-bold text-main fs-5">{{ result.liquidity_usd_formatted }}</div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="text-muted small">Locked Liquidity</div>
+                        <div class="fw-bold fs-5 {% if result.liquidity_locked_percent < 80 %}text-warning{% else %}text-success{% endif %}">
+                            {{ result.liquidity_locked_percent }}%
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="text-muted small">Top 10 Whales</div>
+                        <div class="fw-bold fs-5 {% if result.whale_percent > 50 %}text-danger{% else %}text-main{% endif %}">
+                            {{ result.whale_percent }}%
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="text-muted small">Holders Count</div>
+                        <div class="fw-bold text-main fs-5">{{ "{:,}".format(result.holders_count) }}</div>
+                    </div>
+                </div>
+
+                <!-- Insights List -->
+                <div class="mt-3">
+                    <h6 class="text-main mb-2"><i class="fa-solid fa-triangle-exclamation text-warning me-2"></i> Token Health Insights</h6>
+                    {% for insight in result.insights %}
+                    <div class="alert alert-{{ insight.status }} bg-opacity-10 border border-{{ insight.status }} text-main small py-2 mb-2">
+                        {{ insight.text }}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Whale Distribution Chart -->
+        <div class="col-lg-5">
+            <div class="card-cyber p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <h5 class="text-main mb-3"><i class="fa-solid fa-chart-pie text-primary me-2"></i> Whale Supply Concentration</h5>
+                    <div style="height: 220px; position: relative;">
+                        <canvas id="whaleChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-top border-secondary border-opacity-25">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-muted small">Overall Risk:</span>
+                        <span class="fw-bold fs-5 {% if result.risk_score > 70 %}text-danger{% elif result.risk_score > 35 %}text-warning{% else %}text-success{% endif %}">
+                            {{ result.risk_score }}/100 ({{ result.risk_level }})
+                        </span>
+                    </div>
+
+                    <form method="POST" action="{{ url_for('export_pdf_report') }}">
+                        <input type="hidden" name="module_type" value="Token Risk Analyzer">
+                        <input type="hidden" name="target" value="{{ result.address }} ({{ result.symbol }})">
+                        <input type="hidden" name="risk_score" value="{{ result.risk_score }}">
+                        <input type="hidden" name="risk_level" value="{{ result.risk_level }}">
+                        <input type="hidden" name="summary" value="Token {{ result.name }} ({{ result.symbol }}). Liquidity: {{ result.liquidity_usd_formatted }}. Whale percent: {{ result.whale_percent }}%. Fake token: {{ 'YES' if result.is_fake else 'NO' }}.">
+                        <button type="submit" class="btn btn-cyber-primary w-100">
+                            <i class="fa-solid fa-file-arrow-down me-2"></i> Download Token Audit PDF
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+function setTokenTarget(addr, sym) {
+    document.getElementById('token-input').value = addr;
+    document.getElementById('symbol-input').value = sym;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    triggerScanWithSteps('token-scan-form', 'token-loading', 'token-result', [
+        "Connecting to DEX liquidity pools...",
+        "Measuring locked liquidity and reserve ratios...",
+        "Checking top token holder balances...",
+        "Verifying token address against authentic project records...",
+        "Calculating overall token risk score..."
+    ]);
+
+    {% if result %}
+    const ctx = document.getElementById('whaleChart');
+    if (ctx) {
+        new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: {{ result.holders_chart_data.labels | tojson }},
+                datasets: [{
+                    data: {{ result.holders_chart_data.data | tojson }},
+                    backgroundColor: ['#EF4444', '#F59E0B', '#8B5CF6', '#3B82F6', '#10B981', '#47FF26'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: '#94A3B8', font: { size: 10, family: 'Inter' } }
+                    }
+                }
+            }
+        });
+    }
+    {% endif %}
+});
+</script>
+{% endblock %}

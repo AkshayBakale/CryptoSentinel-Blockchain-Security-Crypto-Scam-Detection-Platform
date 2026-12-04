@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Console - CryptoSentinel SOC{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-4">
+    
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <span class="badge-cyber badge-critical mb-2">RESTRICTED // SOC LEVEL-4 ADMIN</span>
+            <h2 class="text-white fw-bold m-0">Administrator Control Console</h2>
+            <div class="text-muted small">Manage authorized analysts, audit security logs, and control global threat intelligence databases.</div>
+        </div>
+        <div>
+            <span class="badge-cyber badge-safe"><i class="fa-solid fa-lock text-success me-1"></i> Root Superuser Privilege</span>
+        </div>
+    </div>
+
+    <!-- Admin KPI Row -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-md-3">
+            <div class="metric-kpi-card">
+                <div class="metric-icon-box metric-blue"><i class="fa-solid fa-users"></i></div>
+                <div>
+                    <div class="metric-value">{{ users|length }}</div>
+                    <div class="metric-label">Enrolled Analysts</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+            <div class="metric-kpi-card">
+                <div class="metric-icon-box metric-danger"><i class="fa-solid fa-shield-virus"></i></div>
+                <div>
+                    <div class="metric-value">{{ stats.total_threats }}</div>
+                    <div class="metric-label">Active Threats</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+            <div class="metric-kpi-card">
+                <div class="metric-icon-box metric-purple"><i class="fa-solid fa-file-pdf"></i></div>
+                <div>
+                    <div class="metric-value">{{ stats.total_reports }}</div>
+                    <div class="metric-label">Generated Audits</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-md-3">
+            <div class="metric-kpi-card">
+                <div class="metric-icon-box metric-cyan"><i class="fa-solid fa-list-check"></i></div>
+                <div>
+                    <div class="metric-value">{{ logs|length }}</div>
+                    <div class="metric-label">Audit Logs</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Management Table -->
+    <div class="card-cyber p-4 mb-4">
+        <h5 class="text-white mb-3"><i class="fa-solid fa-user-shield text-primary me-2"></i> Enrolled Analysts & Platform Users</h5>
+        <div class="table-responsive">
+            <table class="table-cyber">
+                <thead>
+                    <tr>
+                        <th>Analyst / Username</th>
+                        <th>Email</th>
+                        <th>Assigned Role</th>
+                        <th>Organization</th>
+                        <th>Registration Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for u in users %}
+                    <tr>
+                        <td class="fw-bold text-white">
+                            <i class="fa-solid fa-user me-2 text-muted"></i> {{ u.username }}
+                        </td>
+                        <td class="font-mono text-muted small">{{ u.email }}</td>
+                        <td>
+                            <span class="badge-cyber {% if u.role == 'admin' %}badge-critical{% elif u.role == 'analyst' %}badge-low{% else %}badge-safe{% endif %}">
+                                {{ u.role|upper }}
+                            </span>
+                        </td>
+                        <td class="text-muted small">{{ u.organization }}</td>
+                        <td class="text-muted small">{{ u.created_at.strftime('%Y-%m-%d') if u.created_at else 'Active' }}</td>
+                        <td>
+                            <span class="badge-cyber badge-safe">Active</span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- System Telemetry Audit Logs -->
+    <div class="card-cyber p-4">
+        <h5 class="text-white mb-3"><i class="fa-solid fa-clock-rotate-left text-accent me-2"></i> Platform Event & Traceability Logs</h5>
+        <div class="table-responsive">
+            <table class="table-cyber">
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Analyst</th>
+                        <th>Action</th>
+                        <th>IP Address</th>
+                        <th>Event Details</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td class="font-mono small text-muted">{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') if log.timestamp else '12:00:00' }}</td>
+                        <td class="fw-semibold text-white">{{ log.user.username if log.user else 'System Engine' }}</td>
+                        <td><span class="badge-cyber badge-low">{{ log.action }}</span></td>
+                        <td class="font-mono text-muted small">{{ log.ip_address }}</td>
+                        <td class="text-muted small">{{ log.details }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

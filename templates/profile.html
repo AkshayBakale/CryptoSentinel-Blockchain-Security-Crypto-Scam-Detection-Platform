@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Analyst Profile - CryptoSentinel SOC{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-4">
+    
+    <div class="mb-4">
+        <h2 class="text-white fw-bold m-0">Security Analyst Profile & API Access</h2>
+        <div class="text-muted small">Manage authentication credentials, assigned SOC role, and programmatic API tokens.</div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card-cyber p-4 text-center">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px; font-size: 2rem; font-weight: 800;">
+                    {{ current_user.username[:1].upper() }}
+                </div>
+                <h4 class="text-white m-0">{{ current_user.username }}</h4>
+                <div class="text-accent small mb-3">{{ current_user.organization }}</div>
+                <div class="d-flex justify-content-center gap-2 mb-3">
+                    <span class="badge-cyber badge-safe"><i class="fa-solid fa-shield-check me-1"></i> {{ current_user.role|capitalize }} Access</span>
+                    <span class="badge-cyber badge-low">Active Analyst</span>
+                </div>
+                <p class="text-muted small">
+                    Registered to the CryptoSentinel Threat Intelligence Network since {{ current_user.created_at.strftime('%B %Y') if current_user.created_at else '2026' }}.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="card-cyber p-4">
+                <h5 class="text-white mb-3"><i class="fa-solid fa-key text-accent me-2"></i> Programmatic SOC API Access Key</h5>
+                <p class="text-muted small">
+                    Use this secret token to interface directly with CryptoSentinel's REST API endpoints for automated contract and wallet triage in CI/CD pipelines.
+                </p>
+                
+                <div class="p-3 rounded bg-dark border border-secondary border-opacity-50 mb-3">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="small text-muted">API Bearer Key:</span>
+                        <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="copyToClipboard('{{ current_user.api_key or 'cs_live_enterprise_token_9921' }}', this)">
+                            <i class="fa-solid fa-copy me-1"></i> Copy Key
+                        </button>
+                    </div>
+                    <div class="font-mono text-break text-accent">
+                        {{ current_user.api_key or 'cs_live_9981240_enterprise_adminkey' }}
+                    </div>
+                </div>
+
+                <div class="alert alert-secondary bg-opacity-10 border-secondary text-muted small mb-0">
+                    <i class="fa-solid fa-circle-exclamation me-1 text-warning"></i> Keep this token confidential. Never expose your SOC API key in client-side or frontend code repositories.
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+
+{% block title %}Threat Database - CryptoSentinel{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-4">
+    
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <span class="badge-cyber badge-critical mb-2">LIVE THREAT FEED</span>
+            <h2 class="text-main fw-bold m-0">Threat Intelligence Database</h2>
+            <div class="text-muted small">Database of verified malicious wallets, honeypot contracts, phishing domains, and fake tokens.</div>
+        </div>
+        <div>
+            <button class="btn btn-cyber-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addThreatModal">
+                <i class="fa-solid fa-plus me-1"></i> Report New Threat
+            </button>
+        </div>
+    </div>
+
+    <!-- Filter & Search Bar -->
+    <div class="card-cyber p-3 mb-4">
+        <form method="GET" action="{{ url_for('threat_intelligence') }}" class="row g-2 align-items-center">
+            <div class="col-md-6">
+                <input type="text" name="q" class="form-control form-cyber-control" 
+                       placeholder="Search by address, contract, domain, or threat title..." value="{{ search_query }}">
+            </div>
+            <div class="col-md-4">
+                <select name="type" class="form-select form-cyber-control" onchange="this.form.submit()">
+                    <option value="All" {% if selected_type == 'All' %}selected{% endif %}>All Threat Types</option>
+                    <option value="Wallet" {% if selected_type == 'Wallet' %}selected{% endif %}>Malicious Wallets</option>
+                    <option value="Contract" {% if selected_type == 'Contract' %}selected{% endif %}>Honeypot Contracts</option>
+                    <option value="Domain" {% if selected_type == 'Domain' %}selected{% endif %}>Phishing Websites</option>
+                    <option value="Flash USDT" {% if selected_type == 'Flash USDT' %}selected{% endif %}>Flash USDT Scams</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-cyber-outline w-100">
+                    <i class="fa-solid fa-filter me-1"></i> Filter
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Threats Table -->
+    <div class="card-cyber p-4">
+        <div class="table-responsive">
+            <table class="table-cyber">
+                <thead>
+                    <tr>
+                        <th>Type</th>
+                        <th>Address / Domain / Target</th>
+                        <th>Threat Name</th>
+                        <th>Risk Level</th>
+                        <th>Status</th>
+                        <th>Date Added</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for threat in threats %}
+                    <tr>
+                        <td>
+                            <span class="badge-cyber badge-low">{{ threat.threat_type }}</span>
+                        </td>
+                        <td>
+                            <div class="font-mono text-truncate text-primary fw-semibold" style="max-width: 220px;" title="{{ threat.identifier }}">
+                                {{ threat.identifier }}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="fw-bold text-main">{{ threat.threat_name }}</div>
+                            <div class="small text-muted text-truncate" style="max-width: 280px;">{{ threat.description }}</div>
+                        </td>
+                        <td>
+                            <span class="badge-cyber {% if threat.severity in ['Critical', 'CRITICAL'] %}badge-critical{% elif threat.severity in ['High', 'HIGH'] %}badge-high{% else %}badge-medium{% endif %}">
+                                {{ threat.severity }}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge-cyber badge-safe">{{ threat.status }}</span>
+                        </td>
+                        <td class="text-muted small">
+                            {{ threat.detected_at.strftime('%Y-%m-%d') if threat.detected_at else 'Active' }}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-5">
+                            <i class="fa-solid fa-shield-check fs-2 text-muted mb-2"></i>
+                            <div>No matching threat records found in database.</div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- Modal to Add New Threat -->
+<div class="modal fade" id="addThreatModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content card-cyber border border-secondary">
+            <div class="modal-header border-secondary">
+                <h5 class="modal-title text-main"><i class="fa-solid fa-shield-virus text-danger me-2"></i> Report New Threat</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="POST" action="{{ url_for('add_threat') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-cyber-label">Threat Category</label>
+                        <select name="threat_type" class="form-select form-cyber-control" required>
+                            <option value="Wallet">Malicious Wallet (Drainer / Hacker)</option>
+                            <option value="Contract">Honeypot Smart Contract</option>
+                            <option value="Domain">Phishing Website / Fake Domain</option>
+                            <option value="Flash USDT">Flash USDT Fake Token / Transfer</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-cyber-label">Threat Name / Label</label>
+                        <input type="text" name="threat_name" class="form-control form-cyber-control" placeholder="e.g. PinkDrainer Phishing Wallet" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-cyber-label">Identifier (Address, URL, or Hash)</label>
+                        <input type="text" name="identifier" class="form-control form-cyber-control font-mono" placeholder="0x... or https://..." required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-cyber-label">Severity Level</label>
+                        <select name="severity" class="form-select form-cyber-control" required>
+                            <option value="Critical">Critical (Immediate Danger)</option>
+                            <option value="High" selected>High (Confirmed Scam)</option>
+                            <option value="Medium">Medium (Suspicious)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-cyber-label">Description of Threat</label>
+                        <textarea name="description" class="form-control form-cyber-control" rows="3" placeholder="Explain what this scam or wallet does..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-cyber-outline" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-cyber-primary">Add Threat to Database</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

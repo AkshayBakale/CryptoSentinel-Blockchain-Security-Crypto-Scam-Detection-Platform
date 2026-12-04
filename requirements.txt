@@ -1,0 +1,12 @@
+Flask==2.3.3
+Flask-Login==0.6.3
+Flask-SQLAlchemy==3.1.1
+SQLAlchemy==2.0.44
+scikit-learn==1.8.0
+numpy>=1.24.0
+requests==2.32.4
+beautifulsoup4==4.13.4
+qrcode==8.2
+pillow==11.3.0
+reportlab==5.0.0
+python-dotenv==1.2.2

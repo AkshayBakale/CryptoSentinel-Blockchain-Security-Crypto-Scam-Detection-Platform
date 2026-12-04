@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Audit Reports - CryptoSentinel{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-4">
+    
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <span class="badge-cyber badge-safe mb-2">AUDIT ARCHIVE</span>
+            <h2 class="text-main fw-bold m-0">Security Audit Reports</h2>
+            <div class="text-muted small">Download and view complete forensic PDF reports generated from your security scans.</div>
+        </div>
+        <div>
+            <a href="{{ url_for('wallet_analyzer') }}" class="btn btn-cyber-primary btn-sm">
+                <i class="fa-solid fa-plus me-1"></i> New Security Audit
+            </a>
+        </div>
+    </div>
+
+    <!-- Reports Table -->
+    <div class="card-cyber p-4">
+        <div class="table-responsive">
+            <table class="table-cyber">
+                <thead>
+                    <tr>
+                        <th>Report ID</th>
+                        <th>Audit Title</th>
+                        <th>Target / Tool</th>
+                        <th>Risk Score</th>
+                        <th>Risk Level</th>
+                        <th>Generated Date</th>
+                        <th>Download</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for report in reports %}
+                    <tr>
+                        <td class="font-mono small text-muted">#CS-{{ report.id }}</td>
+                        <td>
+                            <div class="fw-bold text-main">{{ report.title }}</div>
+                            <div class="small text-muted text-truncate" style="max-width: 320px;">{{ report.summary }}</div>
+                        </td>
+                        <td>
+                            <div class="badge-cyber badge-low mb-1">{{ report.module_type }}</div>
+                            <div class="font-mono small text-muted text-truncate" style="max-width: 180px;">{{ report.target_identifier }}</div>
+                        </td>
+                        <td>
+                            <div class="fw-bold fs-6 {% if report.risk_score > 75 %}text-danger{% elif report.risk_score > 35 %}text-warning{% else %}text-success{% endif %}">
+                                {{ report.risk_score }}/100
+                            </div>
+                        </td>
+                        <td>
+                            <span class="badge-cyber {% if report.risk_level in ['Critical Risk', 'Critical'] %}badge-critical{% elif report.risk_level in ['High Risk', 'High'] %}badge-high{% else %}badge-safe{% endif %}">
+                                {{ report.risk_level }}
+                            </span>
+                        </td>
+                        <td class="text-muted small">
+                            {{ report.created_at.strftime('%Y-%m-%d %H:%M') if report.created_at else 'Just now' }}
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('export_pdf_report') }}">
+                                <input type="hidden" name="module_type" value="{{ report.module_type }}">
+                                <input type="hidden" name="target" value="{{ report.target_identifier }}">
+                                <input type="hidden" name="risk_score" value="{{ report.risk_score }}">
+                                <input type="hidden" name="risk_level" value="{{ report.risk_level }}">
+                                <input type="hidden" name="summary" value="{{ report.summary }}">
+                                <button type="submit" class="btn btn-sm btn-outline-primary" title="Download PDF Report">
+                                    <i class="fa-solid fa-file-pdf me-1"></i> Download PDF
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-5">
+                            <i class="fa-solid fa-file-circle-check fs-2 text-muted mb-2"></i>
+                            <div>No audit reports generated yet. Run an audit on any wallet or smart contract to create one.</div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,327 @@
+{% extends "base.html" %}
+
+{% block title %}About CryptoSentinel – Platform Architecture & Threat Methodology{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-4">
+
+    <!-- Page Header -->
+    <div class="text-center py-5">
+        <span class="badge-cyber badge-safe mb-3"><i class="fa-solid fa-shield-halved me-1"></i> PLATFORM ARCHITECTURE & GUIDE</span>
+        <h1 class="fw-bold mb-3" style="font-size: 2.4rem;">About <span class="gradient-text">CryptoSentinel</span></h1>
+        <p class="text-muted mx-auto" style="max-width: 750px; font-size: 1.05rem; line-height: 1.7;">
+            CryptoSentinel is an <strong class="text-main">AI-powered blockchain cybersecurity platform</strong> built to protect cryptocurrency users,
+            investors, and developers from the growing wave of on-chain fraud, social engineering, and smart contract exploits.
+            Every tool operates on real-time analysis — no fake statistics, no synthetic numbers.
+        </p>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- What Is CryptoSentinel -->
+    <div class="row g-4 mb-5">
+        <div class="col-12">
+            <div class="card-cyber hero-glow-border p-4 p-md-5">
+                <div class="row g-4 align-items-center">
+                    <div class="col-lg-7">
+                        <h2 class="text-main fw-bold mb-3">What Is CryptoSentinel?</h2>
+                        <p class="text-muted mb-3" style="line-height: 1.8;">
+                            CryptoSentinel is a comprehensive <strong class="text-main">security intelligence dashboard</strong> for the crypto ecosystem.
+                            It combines <strong class="text-main">blockchain forensics</strong>, <strong class="text-main">machine learning NLP</strong>,
+                            and <strong class="text-main">OSINT threat intelligence</strong> to help users analyze wallets, smart contracts,
+                            tokens, QR codes, phishing websites, and suspicious chat messages — all from a single platform.
+                        </p>
+                        <p class="text-muted" style="line-height: 1.8;">
+                            Built with Python (Flask), Scikit-Learn, SQLite, and Chart.js, the platform is designed for analysts,
+                            security researchers, Web3 investors, and crypto-curious users who want to verify the safety
+                            of transactions and counterparties before committing funds.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+                            <div class="badge-cyber badge-safe"><i class="fa-solid fa-check me-1"></i> Real Analysis — No Fake Stats</div>
+                            <div class="badge-cyber badge-low"><i class="fa-solid fa-database me-1"></i> SQLite Threat Database</div>
+                            <div class="badge-cyber badge-medium"><i class="fa-solid fa-robot me-1"></i> Scikit-Learn NLP Engine</div>
+                            <div class="badge-cyber badge-safe"><i class="fa-solid fa-moon me-1"></i> Light & Dark Mode</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="card-cyber p-3 text-center feature-card">
+                                    <i class="fa-solid fa-wallet text-success fs-2 mb-2"></i>
+                                    <div class="fw-bold text-main small">Wallet Forensics</div>
+                                    <div class="text-muted" style="font-size: 0.78rem;">Age, tx count, blacklist check</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="card-cyber p-3 text-center feature-card">
+                                    <i class="fa-solid fa-file-code text-primary fs-2 mb-2"></i>
+                                    <div class="fw-bold text-main small">Contract Audit</div>
+                                    <div class="text-muted" style="font-size: 0.78rem;">Honeypot & mint trap detection</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="card-cyber p-3 text-center feature-card">
+                                    <i class="fa-solid fa-robot text-info fs-2 mb-2"></i>
+                                    <div class="fw-bold text-main small">AI NLP Classifier</div>
+                                    <div class="text-muted" style="font-size: 0.78rem;">Scam message detection</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="card-cyber p-3 text-center feature-card">
+                                    <i class="fa-solid fa-bolt-lightning text-warning fs-2 mb-2"></i>
+                                    <div class="fw-bold text-main small">Flash USDT</div>
+                                    <div class="text-muted" style="font-size: 0.78rem;">Fake Tether detection</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3 Architecture Pillars -->
+    <div class="row g-4 mb-5">
+        <div class="col-12 text-center mb-2">
+            <h2 class="text-main fw-bold">Platform Architecture — 3 Core Pillars</h2>
+            <p class="text-muted">How CryptoSentinel detects threats across blockchain, AI, and web layers</p>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-cyber feature-card p-4 h-100">
+                <div class="metric-icon-box metric-blue mb-3"><i class="fa-solid fa-link"></i></div>
+                <h4 class="text-main">1. On-Chain Blockchain Forensics</h4>
+                <p class="text-muted small" style="line-height: 1.7;">
+                    Directly analyzes wallet addresses, smart contracts, and transaction hashes using public blockchain
+                    explorer telemetry. Evaluates transaction velocity, address age, balance history, and
+                    cross-references known hacker wallets, OFAC sanctioned addresses, and Lazarus Group accounts.
+                </p>
+                <ul class="text-muted small ps-3 mt-2">
+                    <li>Gas price & mempool consensus auditing</li>
+                    <li>EVM bytecode decompilation for dangerous function patterns</li>
+                    <li>Token liquidity & whale holder concentration analysis</li>
+                    <li>Multi-network: ETH, BSC, TRON, Polygon</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-cyber feature-card p-4 h-100">
+                <div class="metric-icon-box metric-purple mb-3"><i class="fa-solid fa-brain"></i></div>
+                <h4 class="text-main">2. Machine Learning NLP Engine</h4>
+                <p class="text-muted small" style="line-height: 1.7;">
+                    A trained Scikit-Learn TF-IDF vectorizer + Multinomial Naive Bayes pipeline fine-tuned on real
+                    cryptocurrency social engineering conversations collected from Telegram, Discord, and WhatsApp groups.
+                    Classifies suspicious messages by scam type with confidence scoring.
+                </p>
+                <ul class="text-muted small ps-3 mt-2">
+                    <li>Seed phrase harvesting pattern detection</li>
+                    <li>Impersonation and fake support scam identification</li>
+                    <li>Ponzi & high-yield investment scheme triggers</li>
+                    <li>Giveaway, airdrop, and NFT fraud signatures</li>
+                    <li>Risk level: Safe / Low / Medium / High / Critical</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card-cyber feature-card p-4 h-100">
+                <div class="metric-icon-box metric-cyan mb-3"><i class="fa-solid fa-shield-halved"></i></div>
+                <h4 class="text-main">3. OSINT & Threat Intelligence</h4>
+                <p class="text-muted small" style="line-height: 1.7;">
+                    Continuously cross-references URLs, domains, and QR code payloads against known phishing signatures,
+                    typosquatting patterns (using Levenshtein distance), and Flash USDT fake Tether contract databases.
+                    All confirmed threats are logged to the local SOC threat database.
+                </p>
+                <ul class="text-muted small ps-3 mt-2">
+                    <li>Levenshtein brand distance matching (metamask → metarnask)</li>
+                    <li>SSL certificate validity and domain age checks</li>
+                    <li>Flash USDT zero-gas mempool inspection</li>
+                    <li>QR code payload decoding and URI analysis</li>
+                    <li>PDF audit report export (ReportLab)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- End-to-End Pipeline -->
+    <div class="row g-4 mb-5">
+        <div class="col-12">
+            <div class="card-cyber p-4 p-md-5">
+                <h3 class="text-main fw-bold mb-4 text-center">
+                    <i class="fa-solid fa-diagram-project text-accent me-2"></i> End-to-End Threat Detection Pipeline
+                </h3>
+                <div class="row g-3 align-items-stretch">
+                    <div class="col-md-3">
+                        <div class="p-4 rounded h-100 d-flex flex-column gap-2" style="background: var(--bg-secondary); border: 1px solid var(--border-color);">
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="step-pill">1</span>
+                                <span class="fw-bold text-main">Input Ingestion</span>
+                            </div>
+                            <p class="text-muted small mb-0">User submits a wallet address, contract address, transaction hash, website URL, QR payload, or suspicious chat message.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-4 rounded h-100 d-flex flex-column gap-2" style="background: var(--bg-secondary); border: 1px solid var(--border-color);">
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="step-pill">2</span>
+                                <span class="fw-bold text-main">Dual Analysis</span>
+                            </div>
+                            <p class="text-muted small mb-0">Static bytecode analysis + Scikit-Learn NLP text classification engine process input in parallel across relevant modules.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-4 rounded h-100 d-flex flex-column gap-2" style="background: var(--bg-secondary); border: 1px solid var(--border-color);">
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="step-pill">3</span>
+                                <span class="fw-bold text-main">Trust Scoring</span>
+                            </div>
+                            <p class="text-muted small mb-0">Multi-vector composite formula aggregates all signals and assigns a unified risk level: Safe, Low, Medium, High, or Critical.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="p-4 rounded h-100 d-flex flex-column gap-2" style="background: var(--bg-secondary); border: 1px solid var(--border-color);">
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <span class="step-pill">4</span>
+                                <span class="fw-bold text-main">Report & Export</span>
+                            </div>
+                            <p class="text-muted small mb-0">Actionable security recommendations are displayed. One-click PDF audit report export via ReportLab for compliance documentation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Module Reference Guide -->
+    <div class="row g-4 mb-5">
+        <div class="col-12 text-center mb-2">
+            <h2 class="text-main fw-bold">Module Reference Guide</h2>
+            <p class="text-muted">What each security tool does and when to use it</p>
+        </div>
+
+        <div class="col-12">
+            <div class="card-cyber">
+                <div class="table-responsive">
+                    <table class="table-cyber w-100">
+                        <thead>
+                            <tr>
+                                <th>Module</th>
+                                <th>What It Does</th>
+                                <th>When to Use It</th>
+                                <th>Threat Covered</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge-cyber badge-safe"><i class="fa-solid fa-wallet me-1"></i>Wallet Analyzer</span></td>
+                                <td class="text-muted">Checks wallet age, tx count, balance, and blacklist status against known hacker databases</td>
+                                <td class="text-muted">Before sending funds to a new wallet address</td>
+                                <td class="text-muted small">Hacker wallets, sanctioned addresses, new/burner accounts</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge-cyber badge-low"><i class="fa-solid fa-file-code me-1"></i>Contract Scanner</span></td>
+                                <td class="text-muted">Decompiles smart contract bytecode to detect honeypots, owner-mint, pause functions, and hidden sell taxes</td>
+                                <td class="text-muted">Before investing in any DeFi project or new token</td>
+                                <td class="text-muted small">Honeypots, rug pulls, ownership traps, proxy exploits</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge-cyber badge-medium"><i class="fa-solid fa-coins me-1"></i>Token Analyzer</span></td>
+                                <td class="text-muted">Examines DEX liquidity, whale concentration, and checks if the token is a copycat of USDT, PEPE, or SHIB</td>
+                                <td class="text-muted">When evaluating a new or unknown ERC-20/TRC-20 token</td>
+                                <td class="text-muted small">Fake tokens, low liquidity traps, whale dumps</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge-cyber badge-safe"><i class="fa-solid fa-receipt me-1"></i>Transaction Verify</span></td>
+                                <td class="text-muted">Verifies a transaction hash for confirmation count, amount, sender/receiver, and mempool anomalies</td>
+                                <td class="text-muted">When a counterparty claims to have sent funds but you haven't received them</td>
+                                <td class="text-muted small">Pending txs, zero-gas fakes, Flash USDT exploits</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge-cyber badge-critical"><i class="fa-solid fa-bolt-lightning me-1"></i>Flash USDT Detector</span></td>
+                                <td class="text-muted">Detects zero-gas mempool transactions, fake Tether contract addresses, and analyzes receipt screenshot metadata</td>
+                                <td class="text-muted">When someone in a P2P trade shows you a "USDT sent" receipt</td>
+                                <td class="text-muted small">Flash USDT, counterfeit Tether, receipt forgery</td>
+                            </tr>
+
+                            <tr>
+                                <td><span class="badge-cyber badge-low"><i class="fa-solid fa-globe me-1"></i>Website Scanner</span></td>
+                                <td class="text-muted">Checks URLs for SSL validity, domain age, typosquatting similarity to major brands, and phishing flags</td>
+                                <td class="text-muted">Before connecting a wallet to an unfamiliar website</td>
+                                <td class="text-muted small">Phishing sites, brand impersonation, fake exchanges</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge-cyber badge-safe"><i class="fa-solid fa-qrcode me-1"></i>QR Scanner</span></td>
+                                <td class="text-muted">Decodes QR code payloads and audits the underlying address, URL, or payment request for threats</td>
+                                <td class="text-muted">When scanning a QR code from an untrusted source</td>
+                                <td class="text-muted small">Malicious payment QRs, address swapping, redirect attacks</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge-cyber badge-high"><i class="fa-solid fa-robot me-1"></i>AI Scam Chat NLP</span></td>
+                                <td class="text-muted">Pastes chat text into ML classifier trained on real crypto scam messages to detect social engineering patterns</td>
+                                <td class="text-muted">When someone DMs you about crypto investments, giveaways, or support</td>
+                                <td class="text-muted small">Seed phrase scams, fake support, Ponzi schemes, giveaway fraud</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tech Stack -->
+    <div class="row g-4 mb-4">
+        <div class="col-12 text-center mb-2">
+            <h2 class="text-main fw-bold">Technology Stack</h2>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-2-4">
+            <div class="card-cyber p-3 text-center feature-card">
+                <i class="fa-brands fa-python text-warning fs-2 mb-2"></i>
+                <div class="fw-bold text-main small">Python / Flask</div>
+                <div class="text-muted" style="font-size: 0.76rem;">Backend & API</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-2-4">
+            <div class="card-cyber p-3 text-center feature-card">
+                <i class="fa-solid fa-brain text-purple fs-2 mb-2" style="color: #A855F7;"></i>
+                <div class="fw-bold text-main small">Scikit-Learn</div>
+                <div class="text-muted" style="font-size: 0.76rem;">ML / NLP Engine</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-2-4">
+            <div class="card-cyber p-3 text-center feature-card">
+                <i class="fa-solid fa-database text-info fs-2 mb-2"></i>
+                <div class="fw-bold text-main small">SQLite</div>
+                <div class="text-muted" style="font-size: 0.76rem;">Threat Database</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-2-4">
+            <div class="card-cyber p-3 text-center feature-card">
+                <i class="fa-solid fa-chart-pie text-accent fs-2 mb-2"></i>
+                <div class="fw-bold text-main small">Chart.js 4</div>
+                <div class="text-muted" style="font-size: 0.76rem;">Threat Visualizations</div>
+            </div>
+        </div>
+        <div class="col-sm-6 col-md-4 col-lg-2-4">
+            <div class="card-cyber p-3 text-center feature-card">
+                <i class="fa-solid fa-file-pdf text-danger fs-2 mb-2"></i>
+                <div class="fw-bold text-main small">ReportLab</div>
+                <div class="text-muted" style="font-size: 0.76rem;">PDF Audit Reports</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center py-5">
+        <a href="{{ url_for('register') if not current_user.is_authenticated else url_for('dashboard') }}" class="btn btn-cyber-primary btn-lg me-3">
+            <i class="fa-solid fa-gauge-high me-2"></i> Open Security Dashboard
+        </a>
+        <a href="{{ url_for('features') }}" class="btn btn-cyber-outline btn-lg">
+            <i class="fa-solid fa-list-check me-2"></i> See All Features
+        </a>
+    </div>
+
+</div>
+{% endblock %}

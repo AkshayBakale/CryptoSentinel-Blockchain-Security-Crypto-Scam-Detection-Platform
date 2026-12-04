@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+
+{% block title %}Flash USDT Detector - CryptoSentinel{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-lg-4">
+    
+    <div class="mb-4">
+        <span class="badge-cyber badge-critical mb-2">SCAM PREVENTION TOOL</span>
+        <h2 class="text-main fw-bold m-0">Flash USDT Anomaly & Fake Tether Detector</h2>
+        <div class="text-muted small">Detect zero-gas mempool scams, counterfeit Tether tokens, and fake receipt screenshots used in P2P crypto trading.</div>
+    </div>
+
+    <!-- Dual Input: Hash or Screenshot -->
+    <div class="row g-4 mb-4">
+        <!-- Hash Inspector -->
+        <div class="col-lg-7">
+            <div class="card-cyber p-4 h-100">
+                <h5 class="text-main mb-3"><i class="fa-solid fa-bolt-lightning text-warning me-2"></i> Inspect Transaction Hash</h5>
+                <form method="POST" action="{{ url_for('flash_usdt') }}" id="flash-scan-form">
+                    <input type="hidden" name="analysis_type" value="hash">
+                    
+                    <div class="mb-3">
+                        <label class="form-cyber-label"><i class="fa-solid fa-receipt text-primary"></i> Transaction Hash to Inspect</label>
+                        <input type="text" name="tx_hash" id="flash-hash-input" class="form-control form-cyber-control font-mono" 
+                               placeholder="0x... USDT transfer hash" value="{{ result.tx_hash if result and result.tx_hash else '' }}" required>
+                    </div>
+
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label class="form-cyber-label"><i class="fa-solid fa-network-wired text-success"></i> Network</label>
+                            <select name="network" class="form-select form-cyber-control">
+                                <option value="Ethereum">Ethereum (ERC-20 USDT)</option>
+                                <option value="Tron" selected>TRON (TRC-20 USDT)</option>
+                                <option value="BSC">BNB Smart Chain (BEP-20 USDT)</option>
+                                <option value="Polygon">Polygon (PoS USDT)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-cyber-label"><i class="fa-solid fa-file-contract text-primary"></i> Token Contract (Optional)</label>
+                            <input type="text" name="contract_address" class="form-control form-cyber-control font-mono" 
+                                   placeholder="Official or custom Tether contract">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-cyber-primary w-100 py-2">
+                        <i class="fa-solid fa-shield-virus me-1"></i> Check For Flash USDT
+                    </button>
+
+                    <div class="mt-3 d-flex gap-2">
+                        <button type="button" class="btn btn-sm btn-outline-danger font-mono py-0 px-2" 
+                                onclick="setFlashHash('0xflash_usdt_test_anomaly_hash_001')">
+                            🚨 Test Zero-Gas Flash USDT Sample
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Screenshot Upload -->
+        <div class="col-lg-5">
+            <div class="card-cyber p-4 h-100">
+                <h5 class="text-main mb-3"><i class="fa-solid fa-image text-primary me-2"></i> Check Transfer Receipt Screenshot</h5>
+                <form method="POST" action="{{ url_for('flash_usdt') }}" enctype="multipart/form-data">
+                    <input type="hidden" name="analysis_type" value="screenshot">
+                    
+                    <div class="mb-3">
+                        <label class="form-cyber-label"><i class="fa-solid fa-upload text-success"></i> Upload Payment Screenshot</label>
+                        <input type="file" name="screenshot" class="form-control form-cyber-control" accept="image/*" required>
+                        <div class="form-text text-muted small">Upload PNG or JPG image from mobile wallet. Checks image dimensions and font tampering.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-cyber-outline w-100 py-2 mt-4">
+                        <i class="fa-solid fa-microchip me-1"></i> Validate Screenshot
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Display -->
+    {% if result %}
+    <div class="card-cyber p-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+            <div>
+                <h4 class="text-main m-0">Flash Tether Assessment Report</h4>
+                <div class="small text-muted">Inspection Mode: <strong>{{ 'Raw Blockchain Hash' if result.tx_hash else 'Receipt Screenshot' }}</strong></div>
+            </div>
+            <div>
+                {% if result.is_flash or result.risk_level == 'Critical Risk' %}
+                <span class="badge-cyber badge-critical fs-6"><i class="fa-solid fa-triangle-exclamation"></i> FLASH COUNTERFEIT DETECTED</span>
+                {% else %}
+                <span class="badge-cyber badge-safe fs-6"><i class="fa-solid fa-check"></i> AUTHENTIC TETHER ASSET</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Summary Banner -->
+        <div class="alert {% if result.is_flash or result.risk_score > 70 %}alert-danger{% else %}alert-success{% endif %} bg-opacity-10 border text-main my-3">
+            <h6 class="fw-bold mb-1"><i class="fa-solid fa-circle-info me-2"></i> Threat Assessment:</h6>
+            <p class="small mb-0">{{ result.summary if result.summary else result.recommendation }}</p>
+        </div>
+
+        <!-- Anomalies List -->
+        <h6 class="text-main mb-2 mt-4"><i class="fa-solid fa-bug text-warning me-2"></i> Discovered Indicators</h6>
+        <div class="list-group list-group-flush bg-transparent">
+            {% for anom in result.anomalies %}
+            <div class="list-group-item bg-transparent border-secondary border-opacity-25 px-0 py-2">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <span class="fw-semibold text-main">{{ anom.type }}</span>
+                    <span class="badge-cyber {% if anom.severity == 'CRITICAL' %}badge-critical{% elif anom.severity == 'HIGH' %}badge-high{% elif anom.severity == 'SAFE' %}badge-safe{% else %}badge-medium{% endif %}">
+                        {{ anom.severity }}
+                    </span>
+                </div>
+                <div class="small text-muted">{{ anom.detail }}</div>
+            </div>
+            {% else %}
+            <div class="text-muted small py-2">No anomalies detected. Contract and gas consumption are regular.</div>
+            {% endfor %}
+        </div>
+
+        <div class="d-flex justify-content-end mt-4 pt-3 border-top border-secondary border-opacity-25">
+            <form method="POST" action="{{ url_for('export_pdf_report') }}">
+                <input type="hidden" name="module_type" value="Flash USDT Detection">
+                <input type="hidden" name="target" value="{{ result.tx_hash if result.tx_hash else 'Receipt Screenshot' }}">
+                <input type="hidden" name="risk_score" value="{{ result.risk_score }}">
+                <input type="hidden" name="risk_level" value="{{ result.risk_level }}">
+                <input type="hidden" name="summary" value="{{ result.summary if result.summary else result.recommendation }}">
+                <button type="submit" class="btn btn-cyber-primary">
+                    <i class="fa-solid fa-file-arrow-down me-2"></i> Download Flash USDT Audit PDF
+                </button>
+            </form>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+function setFlashHash(h) {
+    document.getElementById('flash-hash-input').value = h;
+}
+</script>
+{% endblock %}
